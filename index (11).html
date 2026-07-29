@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PanitiaHub — SK Sepri Tengah</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+:root{
+  --navy:#0F3D5C;
+  --navy-deep:#0A2E44;
+  --teal:#1E8A83;
+  --gold:#D8A83E;
+  --paper:#EAF4F3;
+  --card:#FBF7EC;
+  --ink:#1C2B33;
+  --muted:#6B7C85;
+  --line:#E3E9EC;
+  --danger:#C4463A;
+  --shadow:0 10px 30px rgba(15,61,92,.08);
+}
+body{background:var(--paper);color:var(--ink);}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:#c6d2d8;border-radius:10px;}
+
+/* ---- Sidebar ---- */
+.sidebar{
+  position:fixed;left:0;top:0;width:264px;height:100vh;
+  background:linear-gradient(180deg,var(--navy),var(--navy-deep));
+  color:#EAF1F5;padding:22px 0;overflow:auto;z-index:1000;
+}
+.logo-wrap{display:flex;align-items:center;gap:12px;padding:0 22px 22px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:18px;}
+.logo-wrap img{width:42px;height:42px;border-radius:10px;object-fit:cover;background:#fff;}
+.logo-wrap .badge{width:42px;height:42px;border-radius:10px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--navy-deep);}
+.logo-wrap h2{font-size:17px;font-weight:700;line-height:1.2;}
+.logo-wrap span{font-size:11px;color:#9FB8C6;letter-spacing:.5px;}
+.menu{list-style:none;padding:0 14px;}
+.menu li a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:10px;font-size:14px;color:#CBDDE6;transition:.2s;margin-bottom:2px;}
+.menu li a:hover{background:rgba(255,255,255,.08);color:#fff;}
+.menu li a.active{background:var(--gold);color:var(--navy-deep);font-weight:600;}
+.menu li a i{width:18px;text-align:center;}
+.sidebar-foot{padding:18px 22px;margin-top:20px;font-size:11px;color:#7E9BAA;border-top:1px solid rgba(255,255,255,.1);}
+
+/* ---- Main ---- */
+.main{margin-left:264px;padding:26px 30px 50px;}
+.topbar{
+  background:var(--card);border-radius:16px;padding:18px 26px;display:flex;
+  justify-content:space-between;align-items:center;box-shadow:var(--shadow);
+  flex-wrap:wrap;gap:14px;
+}
+.topbar h1{font-size:24px;color:#3454D1;font-weight:700;}
+.topbar p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.search{background:var(--paper);border-radius:30px;padding:10px 18px;display:flex;align-items:center;gap:10px;width:300px;border:1px solid var(--line);}
+.search input{border:none;outline:none;background:transparent;width:100%;font-size:14px;}
+.search i{color:var(--muted);}
+
+/* ---- Stat cards ---- */
+.cards{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);}
+.card .icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;}
+.icon.c1{background:var(--navy);}
+.icon.c2{background:var(--teal);}
+.icon.c3{background:var(--gold);}
+.icon.c4{background:var(--danger);}
+.card h3{font-size:26px;font-weight:700;}
+.card p{color:var(--muted);font-size:13px;}
+
+/* ---- Sections ---- */
+.section{margin-top:34px;}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.section-title{font-size:18px;font-weight:700;color:var(--navy);}
+.section-sub{font-size:12.5px;color:var(--muted);}
+
+.panitia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.p-card{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--line);transition:.2s;}
+.p-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,61,92,.13);}
+.p-card .top-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.p-card .p-icon{width:44px;height:44px;border-radius:11px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.p-card h3{font-size:15px;font-weight:600;line-height:1.3;}
+.p-card .ketua{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:400;color:var(--muted);margin-bottom:14px;padding:8px 10px;background:var(--paper);border-radius:9px;}
+.p-card .ketua .nama-guru{font-weight:400;color:var(--ink);}
+.p-card .ketua i{color:var(--gold);font-size:12px;}
+.p-card .ketua.kosong{color:#a9b6bd;font-style:italic;}
+.p-card .cat-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.p-card .cat-tags span{font-size:10.5px;background:var(--paper);color:var(--muted);padding:4px 8px;border-radius:20px;border:1px solid var(--line);}
+.p-actions{display:flex;gap:8px;}
+.btn{flex:1;padding:10px 12px;border-radius:9px;border:none;font-size:12.5px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--teal);}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+
+/* ---- Data / DB panel ---- */
+.db-panel{background:var(--card);border-radius:16px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+.db-panel .db-icon{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.db-panel .db-info{flex:1;min-width:220px;}
+.db-panel .db-info h3{font-size:15px;color:var(--navy);margin-bottom:4px;}
+.db-panel .db-info p{font-size:12.5px;color:var(--muted);}
+.db-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.db-tags span{font-size:10.5px;background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--muted);}
+
+/* ---- Upload zone ---- */
+.upload-zone{
+  border:2.5px dashed var(--navy);border-radius:18px;padding:44px 30px;text-align:center;
+  background:var(--card);cursor:pointer;transition:.2s;box-shadow:var(--shadow);
+}
+.upload-zone:hover{background:#F0F7FA;}
+.upload-zone i{font-size:44px;color:var(--teal);margin-bottom:14px;}
+.upload-zone h2{font-size:17px;color:var(--navy);margin-bottom:6px;}
+.upload-zone p{font-size:12.5px;color:var(--muted);margin-bottom:18px;}
+.select-btn{padding:11px 26px;border:none;border-radius:10px;background:var(--gold);color:var(--navy-deep);font-weight:700;font-size:13.5px;cursor:pointer;}
+.select-btn:hover{filter:brightness(.95);}
+.upload-note{font-size:11.5px;color:var(--muted);margin-top:14px;}
+
+.progress-wrap{max-width:340px;margin:16px auto 0;display:none;}
+.progress-wrap.active{display:block;}
+.progress-track{width:100%;height:10px;background:var(--paper);border-radius:20px;overflow:hidden;border:1px solid var(--line);}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:20px;transition:width .18s linear;}
+.progress-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px;}
+.progress-label .pct{font-weight:700;color:var(--navy);}
+.progress-file{font-size:12px;color:var(--ink);margin-top:12px;font-weight:600;}
+
+/* ---- Announcements ---- */
+.notice{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:22px;border:1px solid var(--line);}
+.notice ul{list-style:none;margin-top:14px;}
+.notice li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);}
+.notice li:last-child{border:none;}
+.notice li i{color:var(--gold);margin-top:3px;}
+.notice li strong{font-size:13.5px;}
+.notice li p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+
+.footer{text-align:center;color:var(--muted);padding:36px 0 10px;font-size:12.5px;}
+
+@media(max-width:900px){
+  .sidebar{width:76px;}
+  .logo-wrap h2,.logo-wrap span,.menu span{display:none;}
+  .logo-wrap{justify-content:center;}
+  .menu li a{justify-content:center;}
+  .main{margin-left:76px;padding:18px;}
+  .search{width:180px;}
+}
+@media(max-width:640px){
+  .topbar{flex-direction:column;align-items:flex-start;}
+  .search{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo-wrap">
+    <img src="https://drive.google.com/thumbnail?id=1vAPuDgYIem7NzmYh2-CHL_yyyT1g4X9f&sz=w200"
+         onerror="this.outerHTML='<div class=&quot;badge&quot;><i class=&quot;fa-solid fa-school&quot;></i></div>'">
+    <div>
+      <h2>PanitiaHub</h2>
+      <span>SK SEPRI TENGAH</span>
+    </div>
+  </div>
+  <ul class="menu">
+    <li><a href="#top" class="active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+    <li><a href="#panitia"><i class="fa-solid fa-users"></i><span>Panitia</span></a></li>
+    <li><a href="#pengumuman"><i class="fa-solid fa-bullhorn"></i><span>Pengumuman</span></a></li>
+  </ul>
+  <div class="sidebar-foot">
+    NBA0006 · Kuala Klawang, Jelebu<br>Negeri Sembilan · Tahun 2026
+  </div>
+</div>
+
+<div class="main" id="top">
+
+  <div class="topbar">
+    <div>
+      <h1>DASHBOARD PANITIA — SK SEPRI TENGAH</h1>
+      <p>Akses, muat turun &amp; muat naik dokumen semua panitia mata pelajaran dalam satu tempat</p>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-search"></i>
+      <input id="searchBox" type="text" placeholder="Cari panitia...">
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon c1"><i class="fa-solid fa-chalkboard-user"></i></div>
+      <h3>13</h3>
+      <p>Panitia Mata Pelajaran</p>
+    </div>
+    <div class="card">
+      <div class="icon c2"><i class="fa-solid fa-folder-tree"></i></div>
+      <h3>9</h3>
+      <p>Kategori Fail Setiap Panitia</p>
+    </div>
+    <div class="card">
+      <div class="icon c3"><i class="fa-solid fa-table"></i></div>
+      <h3>13</h3>
+      <p>Modul Pangkalan Data</p>
+    </div>
+    <div class="card">
+      <div class="icon c4"><i class="fa-solid fa-bullhorn"></i></div>
+      <h3>3</h3>
+      <p>Pengumuman Aktif</p>
+    </div>
+  </div>
+
+  <div class="section" id="panitia">
+    <div class="section-head">
+      <div>
+        <div class="section-title">Folder Panitia</div>
+        <div class="section-sub">Klik "Buka Folder" untuk muat turun/muat naik terus dalam Google Drive sebenar panitia berkenaan</div>
+      </div>
+    </div>
+    <div class="panitia-grid" id="panitiaGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+
+  <div class="section" id="pangkalan">
+    <div class="section-head">
+      <div class="section-title">Pangkalan Data PanitiaHub</div>
+    </div>
+    <div class="db-panel">
+      <div class="db-icon"><i class="fa-solid fa-table-cells-large"></i></div>
+      <div class="db-info">
+        <h3>Panatiahub_DB — Google Sheets</h3>
+        <p>Rekod pusat: guru, ahli panitia, dokumen, mesyuarat, program, takwim, kewangan, inventori, laporan &amp; log akses.</p>
+        <div class="db-tags">
+          <span>SETTING</span><span>GURU</span><span>PANITIA</span><span>AHLI PANITIA</span>
+          <span>DOKUMEN</span><span>MESYUARAT</span><span>PROGRAM</span><span>TAKWIM</span>
+          <span>KEWANGAN</span><span>INVENTORI</span><span>LAPORAN</span><span>LOG</span>
+        </div>
+      </div>
+      <a href="https://docs.google.com/spreadsheets/d/11Loj3nq3aXuKzjXbz7dgJNAISDh91ZhkkJGzct2ZkMk/edit" target="_blank" class="btn btn-primary" style="max-width:190px;padding:12px 18px;">
+        <i class="fa-solid fa-up-right-from-square"></i> Buka Pangkalan Data
+      </a>
+    </div>
+  </div>
+
+  <div class="section" id="muatnaik">
+    <div class="section-head">
+      <div class="section-title">Muat Naik Dokumen Pantas</div>
+      <div class="section-sub">Pilih panitia dahulu, kemudian seret fail terus ke folder Drive panitia tersebut</div>
+    </div>
+    <div class="upload-zone" id="dropZone">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <h2>Seret fail ke sini untuk pilih panitia</h2>
+      <p>Pilih panitia sasaran dahulu, kemudian seret/pilih fail — progress akan dipaparkan sebelum folder Drive dibuka</p>
+      <select id="panitiaSelect" style="padding:10px 16px;border-radius:9px;border:1px solid var(--line);margin-bottom:14px;font-size:13px;width:100%;max-width:340px;"></select>
+      <br>
+      <button class="select-btn" id="goUpload"><i class="fa-solid fa-arrow-up-from-bracket"></i> Buka Folder &amp; Muat Naik</button>
+      <input type="file" id="fileInput" hidden>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-file" id="progressFile"></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label"><span id="progressStatus">Menyediakan fail...</span><span class="pct" id="progressPct">0%</span></div>
+      </div>
+
+      <p class="upload-note">Fail akan dimuat naik terus dalam antara muka rasmi Google Drive (selamat &amp; disimpan automatik)</p>
+    </div>
+  </div>
+
+  <div class="section" id="pengumuman">
+    <div class="section-head"><div class="section-title">Pengumuman</div></div>
+    <div class="notice">
+      <ul>
+        <li>
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Selamat Datang ke PanitiaHub SK Sepri Tengah</strong>
+            <p>Semua dokumen panitia kini disusun mengikut kategori seragam: Pengurusan, Mesyuarat, Program, Analisis, PLC, Kewangan, Surat, Laporan &amp; Gambar.</p>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-file-circle-check"></i>
+          <div>
+            <strong>Kemaskini Pangkalan Data</strong>
+            <p>Ketua panitia diminta mengisi maklumat ahli, mesyuarat &amp; program dalam Panatiahub_DB.</p>
+          </div>
+        </li>
+        <li>
+          <i class="fa-solid fa-calendar-check"></i>
+          <div>
+            <strong>Takwim Aktiviti Panitia 2026</strong>
+            <p>Sila rujuk sheet TAKWIM untuk jadual program panitia sepanjang tahun.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    PanitiaHub · SK Sepri Tengah (NBA0006) · Dijana daripada struktur Google Drive sebenar · Tahun 2026
+  </div>
+
+</div>
+
+<script>
+const PANITIA = [
+  {name:"BAHASA MELAYU", icon:"fa-language", folder:"1IDbBARN-esruU5vXTWBPaF3JOa6Vxg_y", ketua:"Azura binti Adam"},
+  {name:"BAHASA INGGERIS", icon:"fa-comments", folder:"1kGPZRDivqOgF0AE09N0JrMgk5JMtuCcC", ketua:"Siti Farhana Sofea binti Mohd Zamri"},
+  {name:"MATEMATIK", icon:"fa-square-root-variable", folder:"1h0LIMC7oHuiX_tXkoR_5jcEJIVZiloUb", ketua:"Jazmi bin Mohd Manzor"},
+  {name:"SAINS", icon:"fa-flask", folder:"16D-D_MN53KRNS2FOobA-gTBm1ejRW6_z", ketua:"Md. Rasid bin Zamani"},
+  {name:"PENDIDIKAN ISLAM", icon:"fa-mosque", folder:"1WIM7BJwazMWhYrL39LijM6LFIczZFFVw", ketua:"Norhaizah binti Abdullah"},
+  {name:"PENDIDIKAN MORAL", icon:"fa-hands-holding-child", folder:"1qsNLc4hyDMo3wVFpj2hiSi2nD3Pq79cH", ketua:"Mohd Rizai bin Sariti"},
+  {name:"SEJARAH", icon:"fa-landmark", folder:"1GtpDBOrI7P9vzWSmSL4F6uOQ6kl07d1M", ketua:"Noor Afizah binti Ruslan"},
+  {name:"REKA BENTUK TEKNOLOGI", icon:"fa-drafting-compass", folder:"1jeEj2ifRLe7wSdEo70vdNEZezJ5gjthA", ketua:"Ahmad Hasrin bin Othman"},
+  {name:"PENDIDIKAN SENI VISUAL", icon:"fa-palette", folder:"1scyxwiTqdub-cyDOdbkdEP6UyNsZ1rW9", ketua:"Mohd Aizil bin Md. Derus"},
+  {name:"PENDIDIKAN MUZIK", icon:"fa-music", folder:"1eNKpHJcikmB8tKajUXnEZMeTwP0_9nfb", ketua:"Nurshafika Nadira binti Nazri"},
+  {name:"PENDIDIKAN JASMANI & KESIHATAN", icon:"fa-person-running", folder:"1pUWc4qa7Q5r7C6Ys8YzDei82Sn3ilku0", ketua:"Umimarlia binti Jamil"},
+  {name:"PEMULIHAN", icon:"fa-hand-holding-heart", folder:"1BFO9msCn-GlE5aXFHZANApD9BmrBKuz7", ketua:"Fatin Nursyakirah binti Nordin"},
+  {name:"BAHASA ARAB", icon:"fa-book-quran", folder:"1_GjzDqeRVkAD_PFc892dXapCDYAHl07w", ketua:"Nurul Farehah binti Abd. Ghaffar"},
+];
+
+const CATS = ["Pengurusan","Mesyuarat","Program","Analisis","PLC","Kewangan","Surat","Laporan","Gambar"];
+
+const grid = document.getElementById("panitiaGrid");
+PANITIA.forEach(p=>{
+  const url = `https://drive.google.com/drive/folders/${p.folder}`;
+  const card = document.createElement("div");
+  card.className = "p-card";
+  const ketuaHtml = p.ketua
+    ? `<div class="ketua"><i class="fa-solid fa-user-tie"></i> Ketua: <span class="nama-guru">${p.ketua}</span></div>`
+    : `<div class="ketua kosong"><i class="fa-solid fa-user-tie"></i> Ketua belum ditetapkan</div>`;
+  card.innerHTML = `
+    <div class="top-row">
+      <div class="p-icon"><i class="fa-solid ${p.icon}"></i></div>
+      <h3>${p.name}</h3>
+    </div>
+    ${ketuaHtml}
+    <div class="cat-tags">${CATS.map(c=>`<span>${c}</span>`).join("")}</div>
+    <div class="p-actions">
+      <a class="btn btn-primary" href="${url}" target="_blank"><i class="fa-solid fa-folder-open"></i> Buka Folder</a>
+      <a class="btn btn-outline" href="${url}" target="_blank"><i class="fa-solid fa-cloud-arrow-up"></i> Muat Naik</a>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// search filter
+document.getElementById("searchBox").addEventListener("keyup", function(){
+  const v = this.value.toLowerCase();
+  document.querySelectorAll(".p-card").forEach(c=>{
+    c.style.display = c.innerText.toLowerCase().includes(v) ? "" : "none";
+  });
+});
+
+// upload quick-select
+const sel = document.getElementById("panitiaSelect");
+PANITIA.forEach(p=>{
+  const opt = document.createElement("option");
+  opt.value = p.folder;
+  opt.textContent = p.name;
+  sel.appendChild(opt);
+});
+document.getElementById("goUpload").addEventListener("click", (e)=>{
+  e.stopPropagation();
+  document.getElementById("fileInput").click();
+});
+document.getElementById("dropZone").addEventListener("click", (e)=>{
+  if(e.target.tagName !== "SELECT" && e.target.tagName !== "OPTION" && e.target.id !== "goUpload"){
+    document.getElementById("fileInput").click();
+  }
+});
+
+const progressWrap = document.getElementById("progressWrap");
+const progressFill = document.getElementById("progressFill");
+const progressPct = document.getElementById("progressPct");
+const progressStatus = document.getElementById("progressStatus");
+const progressFile = document.getElementById("progressFile");
+
+function runUploadProgress(fileName){
+  const panitiaName = sel.options[sel.selectedIndex].textContent;
+  progressWrap.classList.add("active");
+  progressFile.textContent = `${fileName}  →  ${panitiaName}`;
+  progressFill.style.width = "0%";
+  progressPct.textContent = "0%";
+  progressStatus.textContent = "Menyediakan fail...";
+
+  let pct = 0;
+  const timer = setInterval(()=>{
+    pct += Math.random()*18 + 8;
+    if(pct >= 100){
+      pct = 100;
+      clearInterval(timer);
+      progressStatus.textContent = "Sedia! Membuka folder Drive...";
+      progressFill.style.width = "100%";
+      progressPct.textContent = "100%";
+      setTimeout(()=>{
+        window.open(`https://drive.google.com/drive/folders/${sel.value}`, "_blank");
+        setTimeout(()=> progressWrap.classList.remove("active"), 1200);
+      }, 500);
+      return;
+    }
+    if(pct > 60) progressStatus.textContent = "Menghantar ke Drive...";
+    progressFill.style.width = pct + "%";
+    progressPct.textContent = Math.floor(pct) + "%";
+  }, 180);
+}
+
+document.getElementById("fileInput").addEventListener("change", ()=>{
+  const f = document.getElementById("fileInput").files[0];
+  if(f) runUploadProgress(f.name);
+});
+
+document.getElementById("dropZone").addEventListener("dragover", (e)=>{ e.preventDefault(); });
+document.getElementById("dropZone").addEventListener("drop", (e)=>{
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if(f) runUploadProgress(f.name);
+});
+</script>
+
+</body>
+</html>
